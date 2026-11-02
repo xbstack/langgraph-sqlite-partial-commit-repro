@@ -43,6 +43,20 @@ Until an upstream fixed release is independently verified, do not treat `SqliteS
 
 This fixture demonstrates one deterministic partial-commit path. It does not prove that every `batch()` workload partially commits, and it does not establish that SQLite itself is at fault. The upstream report identifies the LangGraph SQLite store cursor context managers' unconditional `COMMIT` behavior as the implementation-level cause and proposes rollback-on-exception semantics.
 
+## Related storage failure modes (November 2026)
+
+This pinned fixture covers **one failure class**, not all LangGraph persistence semantics. Three issues require independent verification:
+
+| Failure class | Verification target | XBSTACK evidence |
+| --- | --- | --- |
+| Partial batch commit ([#8590](https://github.com/langchain-ai/langgraph/issues/8590)) | An earlier mutation persists despite a later batch exception | Independently reproduced here with langgraph-checkpoint-sqlite==3.1.1, synchronous SqliteStore.batch() |
+| Deleted SQLite/WAL bytes ([#9362](https://github.com/langchain-ai/langgraph/issues/9362)) | Deleted API data may remain in local SQLite/WAL/backup storage | **Upstream report only**; no erasure benchmark in this repo |
+| Checkpoint set[tuple] shape ([#9516](https://github.com/langchain-ai/langgraph/issues/9516)) | Resume may restore a collection in a different shape | **Separate** XBSTACK experiment and upstream discussion; not tested by this fixture |
+
+All three upstream issues were open when checked on November 2, 2026. Do not infer a fixed release or a general SQLite defect from a pinned fixture. In production, pin versions and keep rollback-on-error, API-level deletion, physical retention/backups, and post-resume type assertions separate. Do not run file-erasure or WAL maintenance commands on a live database solely on an upstream report.
+
+- [English: Checkpointer choice, SQLite / Redis / Postgres, recovery and deletion limits](https://www.xbstack.com/en/ai/langgraph-checkpointer-memory-sqlite-redis/?utm_source=github&utm_medium=referral&utm_campaign=langgraph_sqlite_partial_commit&utm_content=storage_related_en)
+- [中文：LangGraph Checkpointer 选型、SQLite / Redis / Postgres 与删除边界](https://www.xbstack.com/ai/langgraph-checkpointer-memory-sqlite-redis/?utm_source=github&utm_medium=referral&utm_campaign=langgraph_sqlite_partial_commit&utm_content=storage_related_zh)
 ## Upstream and write-up
 
 - Upstream issue: https://github.com/langchain-ai/langgraph/issues/8590
