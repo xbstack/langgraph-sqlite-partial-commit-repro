@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-11-26T09:36:22.622207+00:00",
+  "fixtureSha256": "4a2880a785d74675138cc575dec388dd8e703a6d0ca0d36e25b1627eeefc8f30",
+  "scope": "Original synchronous in-memory TTL/serialization failure fixture only; no API, async/cancellation, or production data. Exit 0 means reproduced; exit 1 means original TTL unchanged after expected TypeError.",
+  "results": [
+    {
+      "version": "3.1.3",
+      "exit": 0,
+      "stdout": "langgraph-checkpoint-sqlite 3.1.3\ncaught TypeError\noriginal_expiration 2000-01-01 00:00:00\nactual_expiration 2026-11-26 09:46:22\npartial_commit_reproduced True\n",
+      "stderr": "",
+      "environment": "3.11.15 3.53.2\nPyYAML==6.0.4\naiosqlite==0.22.1\nannotated-types==0.8.0\nanyio==4.16.0\ncertifi==2026.11.20\ncharset-normalizer==3.5.3\ndistro==1.9.0\nh11==0.16.0\nhttpcore2==2.16.2\nhttpcore==1.0.9\nhttpx2==2.16.2\nhttpx==0.28.1\nidna==3.20\njsonpatch==1.48\njsonpointer==3.12\nlangchain-core==1.8.5\nlangchain-protocol==0.0.22\nlanggraph-checkpoint-sqlite==3.1.3\nlanggraph-checkpoint==4.3.2\nlangsmith==0.16.2\norjson==3.13.0\normsgpack==1.13.1\npackaging==26.4\npip==26.1\npydantic==2.14.4\npydantic_core==2.50.5\nrequests-toolbelt==1.0.0\nrequests==2.34.2\nsetuptools==82.0.1\nsniffio==1.3.1\nsqlite-vec==0.1.9\ntenacity==9.2.1\ntruststore==0.10.5\ntyping-inspection==0.4.5\ntyping_extensions==4.16.0\nurllib3==2.8.0\nuuid_utils==0.19.0\nwebsockets==17.4\nxxhash==4.1.0\nzstandard==0.25.0\n",
+      "cursorSource": "    @contextmanager\n    def _cursor(self, *, transaction: bool = True) -> Iterator[sqlite3.Cursor]:\n        \"\"\"Create a database cursor as a context manager.\n\n        Args:\n            transaction (bool): whether to use transaction for the DB operations\n        \"\"\"\n        if not self.is_setup:\n            self.setup()\n        with self.lock:\n            if transaction:\n                self.conn.execute(\"BEGIN\")\n\n            cur = self.conn.cursor()\n            try:\n                yield cur\n            finally:\n                if transaction:\n                    self.conn.execute(\"COMMIT\")\n                cur.close()\n\n"
+    }
+  ]
+}

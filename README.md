@@ -4,11 +4,11 @@ This fixture reproduces the transaction-boundary problem reported in LangGraph i
 
 ## Scope
 
-- Package: `langgraph-checkpoint-sqlite==3.1.1`
+- Packages independently tested: `langgraph-checkpoint-sqlite==3.1.1` and `3.1.3`
 - Path tested by XBSTACK: synchronous `SqliteStore.batch()`
 - Database: in-memory SQLite
 - Network/API/model calls: none
-- Date independently reproduced: 2026-08-12
+- Dates independently reproduced: 2026-08-12 and 2026-11-26
 
 The upstream issue also reports the equivalent behavior for `AsyncSqliteStore.abatch()`. XBSTACK has not independently rerun the async reproduction in this fixture yet, so this repository does not claim an independent async verification.
 
@@ -64,3 +64,7 @@ All three upstream issues were open when checked on November 2, 2026. Do not inf
 - Status when checked on 2026-08-12: open, no linked pull request or fixed release shown on the issue page.
 
 See `version-matrix.md` and `logs/` for the pinned verification record.
+
+## November 26, 2026 retest
+
+The original, unchanged fixture reproduces the partial TTL commit on 3.1.3 (Python 3.11.15, SQLite 3.53.2, checkpoint 4.3.2). The installed synchronous cursor still commits in its finally block. This is not a claim about async, cancellation, every batch, or 3.1.2. See [recorded result and environment](logs/2026-11-26-sync-3.1.3.json). To repeat the latest check, use an isolated environment, install the versions in [the recorded requirements](requirements-3.1.3.txt), and run the unchanged fixture.
